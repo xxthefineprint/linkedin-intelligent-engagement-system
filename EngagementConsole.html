@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f8fafc;
+      color: #1e293b;
+      font: 13px Arial, sans-serif;
+    }
+
+    .header {
+      background: #1e293b;
+      color: white;
+      padding: 20px 16px;
+    }
+
+    .header h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+
+    .header p {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .tabs {
+      display: flex;
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 14px 4px;
+      background: white;
+      color: #64748b;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      color: #1e293b;
+      border-bottom-color: #1e293b;
+    }
+
+    .container { padding: 16px; }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 8px;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: white;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+
+    .name {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .headline {
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .meta {
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      margin-top: 12px;
+    }
+
+    .link {
+      display: block;
+      text-align: center;
+      color: #0369a1;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 12px;
+      text-decoration: none;
+      background: white;
+    }
+
+    .action {
+      width: 100%;
+      border: 0;
+      border-radius: 6px;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .primary {
+      background: #1e293b;
+      color: white;
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .approve {
+      background: #166534;
+      color: white;
+    }
+
+    .reject {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: bold;
+      color: #64748b;
+      letter-spacing: 1px;
+      margin: 18px 0 8px;
+    }
+
+    .message {
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .field {
+      margin: 10px 0;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .field strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    #feedback {
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .counter {
+      font-size: 11px;
+      color: #64748b;
+      text-align: right;
+      margin-top: 5px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 10px;
+      padding: 20px 8px;
+    }
+
+    .counts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .counts div { background:white; border:1px solid #e2e8f0; border-radius:8px; padding:10px; color:#64748b; font-size:11px; }
+    .counts strong { display:block; color:#1e293b; font-size:22px; margin-top:5px; }
+    .consent { font-weight:normal; line-height:1.6; }
+    .consent input { vertical-align:middle; }
+    .tabs { position:sticky; top:0; z-index:2; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h2>Engagement Console</h2>
+    <p>LINKEDIN INTELLIGENT ENGAGEMENT SYSTEM</p>
+  </div>
+
+  <div class="tabs">
+
+  <button class="tab active" id="tab-inbox"
+    onclick="switchTab('inbox')">Inbox</button>
+
+  <button class="tab" id="tab-process"
+    onclick="switchTab('process')">Process</button>
+
+  <button class="tab" id="tab-review"
+    onclick="switchTab('review')">AI Review</button>
+
+  <button class="tab" id="tab-approved"
+    onclick="switchTab('approved')">Approved</button>
+
+</div>
+
+  <div class="container">
+    <div class="counts" aria-label="Workflow counts">
+      <div>Inbox<strong id="count-inbox">—</strong></div>
+      <div>Ready for AI<strong id="count-process">—</strong></div>
+      <div>AI Review<strong id="count-review">—</strong></div>
+      <div>Approved<strong id="count-approved">—</strong></div>
+    </div>
+
+    <label for="records" id="selectorLabel">
+      Incoming conversations
+    </label>
+
+    <select id="records" onchange="displayRecord()">
+      <option value="">Loading...</option>
+    </select>
+
+    <div class="card" id="profile" hidden>
+      <div class="name" id="name"></div>
+      <div class="headline" id="headline"></div>
+      <div class="meta" id="meta"></div>
+      <div class="status" id="status"></div>
+
+      <a id="messageLink" class="link"
+        target="_blank"
+        rel="noopener noreferrer" hidden>
+        Open LinkedIn Conversation
+      </a>
+    </div>
+
+    <!-- INBOX -->
+
+    <div id="inboxPanel" hidden>
+
+      <label for="incoming">Incoming message</label>
+
+      <textarea id="incoming"
+        maxlength="20000"
+        placeholder="Paste the original LinkedIn message here..."
+        oninput="updateControls()"></textarea>
+
+      <div class="counter" id="counter">
+        0 characters
+      </div>
+
+      <button class="action primary"
+        id="saveButton"
+        onclick="saveMessage()">
+        Save Message
+      </button>
+
+    </div>
+<!-- AI PROCESSING -->
+<div id="processPanel" hidden>
+  <label for="processContent">Message for AI analysis</label>
+  <textarea id="processContent" maxlength="20000" oninput="el('aiConsent').checked=false; updateControls()"></textarea>
+  <label class="consent"><input type="checkbox" id="aiConsent" onchange="updateControls()"> I approve sending the edited message above to Gemini for AI analysis. Remove personal or confidential information first.</label>
+  <button class="action primary" id="processButton" onclick="generateAIResponse()">Generate AI Response</button>
+</div>
+    <!-- AI REVIEW -->
+
+    <div id="reviewPanel" hidden>
+
+      <div class="section-title">
+        ORIGINAL MESSAGE
+      </div>
+
+      <div class="message" id="originalMessage"></div>
+
+      <div class="card">
+
+        <div class="section-title">
+          AI INTELLIGENCE
+        </div>
+
+        <div class="field">
+          <strong>Category</strong>
+          <span id="category"></span>
+        </div>
+
+        <div class="field">
+          <strong>Priority</strong>
+          <span id="priority"></span>
+        </div>
+
+        <div id="intelligence"></div>
+
+      </div>
+
+      <label for="draft">
+        Suggested response — editable
+      </label>
+
+      <textarea id="draft"
+        maxlength="20000"
+        oninput="updateControls()"></textarea>
+
+      <button class="action approve"
+        id="approveButton"
+        onclick="approveResponse()">
+        Approve Response
+      </button>
+
+      <button class="action secondary" id="openRegenButton" onclick="openRegeneration()">Regenerate Response</button>
+      <div id="regenPanel" class="card" hidden>
+        <label for="regenMessage">Message to send to Gemini</label>
+        <textarea id="regenMessage" maxlength="20000" oninput="resetRegenConsent()"></textarea>
+        <label for="regenDraft">Previous draft to send to Gemini</label>
+        <textarea id="regenDraft" maxlength="20000" oninput="resetRegenConsent()"></textarea>
+        <label class="consent"><input type="checkbox" id="regenConsent" onchange="updateControls()"> I approve sending both edited texts above to Gemini. Remove personal or confidential information first.</label>
+        <button class="action primary" id="regenButton" onclick="regenerateResponse()">Generate Alternative Draft</button>
+        <button class="action secondary" id="cancelRegenButton" onclick="closeRegeneration()">Cancel</button>
+        <div id="regenFeedback" class="meta" role="status"></div>
+      </div>
+      <button class="action reject"
+        id="rejectButton"
+        onclick="rejectResponse()">
+        Reject Response
+      </button>
+
+    </div>
+
+    <!-- APPROVED -->
+
+    <div id="approvedPanel" hidden>
+
+      <label for="finalResponse">
+        Approved response
+      </label>
+
+      <textarea id="finalResponse" readonly></textarea>
+
+      <button class="action primary"
+        id="copyButton"
+        onclick="copyResponse()">
+        Copy Response
+      </button>
+
+      <div class="meta">
+        Copy the response, open LinkedIn and send it
+        manually. Confirm only after sending.
+      </div>
+
+      <button class="action approve"
+        id="sentButton"
+        onclick="confirmSent()">
+        Confirm Message Sent
+      </button>
+
+    </div>
+
+    <button class="action secondary"
+      id="refreshButton"
+      onclick="loadRecords()">
+      Refresh
+    </button>
+
+    <div id="feedback" role="status"></div>
+
+  </div>
+
+  <div class="footer">
+    Designed by Jenniffer Balasa · v3.1
+  </div>
+
+  <script>
+
+    let currentTab = "inbox";
+    let records = [];
+    let busy = false;
+
+    const el = id => document.getElementById(id);
+
+    function selectedRecord() {
+
+      const value = el("records").value;
+
+      return value === ""
+        ? null
+        : records[Number(value)] || null;
+
+    }
+
+
+    function switchTab(tab) {
+
+  if (busy) return;
+
+  currentTab = tab;
+
+  ["inbox", "process", "review", "approved"]
+    .forEach(name => {
+
+      el("tab-" + name).classList.toggle(
+        "active", name === tab
+      );
+
+    });
+
+  loadRecords();
+
+}
+
+
+    const routes = {
+      inbox: ["Incoming conversations", "getPendingLinkedInMessages"],
+      process: ["Messages ready for AI", "getReadyForAIMessages"],
+      review: ["Responses awaiting approval", "getPendingAIResponses"],
+      approved: ["Approved responses", "getApprovedAIResponses"]
+    };
+    let countEpoch = 0;
+    function productionRecords(data) {
+      return (data || []).filter(item => !String(item.messageId || "").startsWith("TEST-MSG-"));
+    }
+    function loadRecords(notice, preferredId) {
+      busy = true;
+      records = [];
+      const epoch = ++countEpoch;
+      const tab = currentTab;
+      el("selectorLabel").textContent = routes[tab][0];
+      el("records").innerHTML = '<option value="">Loading...</option>';
+      hidePanels();
+      updateControls();
+      showFeedback("Loading...", false);
+      Object.keys(routes).forEach(name => {
+        el("count-" + name).textContent = "…";
+        const runner = google.script.run.withSuccessHandler(data => {
+          if (epoch !== countEpoch) return;
+          const clean = productionRecords(data);
+          el("count-" + name).textContent = clean.length;
+          if (name === tab) renderRecords(clean, notice, preferredId);
+        }).withFailureHandler(error => {
+          if (epoch !== countEpoch) return;
+          el("count-" + name).textContent = "—";
+          if (name === tab) {
+            el("records").innerHTML = '<option value="">Unable to load records</option>';
+            handleError(error);
+          }
+        });
+        runner[routes[name][1]]();
+      });
+    }
+
+    function renderRecords(data, notice, preferredId) {
+
+      records = (data || []).filter(item =>
+        !String(item.messageId || "")
+          .startsWith("TEST-MSG-")
+      );
+
+      busy = false;
+
+      const select = el("records");
+      select.innerHTML = "";
+
+      const placeholder =
+        document.createElement("option");
+
+      placeholder.value = "";
+
+      placeholder.textContent = records.length
+        ? "Select a conversation"
+        : "No records available";
+
+      select.appendChild(placeholder);
+
+      records.forEach((item, index) => {
+
+        const option =
+          document.createElement("option");
+
+        option.value = String(index);
+
+        const date =
+          item.received ||
+          item.generatedAt ||
+          item.approvedAt ||
+          "";
+
+        option.textContent =
+          item.senderName + " — " + date;
+
+        select.appendChild(option);
+
+      });
+
+      if (preferredId) {
+        const index = records.findIndex(item => item.responseId === preferredId);
+        if (index >= 0) select.value = String(index);
+      }
+      displayRecord();
+
+      showFeedback(
+        (notice ? notice + " " : "") +
+        records.length + " record(s) available.",
+        false
+      );
+
+    }
+
+
+    function hidePanels() {
+
+  el("profile").hidden = true;
+  el("inboxPanel").hidden = true;
+  el("processPanel").hidden = true;
+  el("reviewPanel").hidden = true;
+  el("approvedPanel").hidden = true;
+
+}
+
+
+    function displayRecord() {
+
+      hidePanels();
+
+      const item = selectedRecord();
+
+      el("incoming").value = "";
+      el("processContent").value = "";
+      el("aiConsent").checked = false;
+      el("draft").value = "";
+      el("regenPanel").hidden = true;
+      el("regenMessage").value = "";
+      el("regenDraft").value = "";
+      el("regenConsent").checked = false;
+      el("regenFeedback").textContent = "";
+      el("finalResponse").value = "";
+
+      if (!item) {
+
+        updateControls();
+        return;
+
+      }
+
+      el("profile").hidden = false;
+
+      el("name").textContent =
+        item.senderName || "Unknown sender";
+
+      el("headline").textContent =
+        item.headline || "Headline unavailable";
+
+      el("meta").textContent =
+        item.received ||
+        item.generatedAt ||
+        item.approvedAt ||
+        "";
+
+      setLinkedInLink(item.messageUrl);
+
+      if (currentTab === "inbox") {
+
+        el("status").textContent =
+          "Awaiting Message Content";
+
+        el("inboxPanel").hidden = false;
+
+      } else if (currentTab === "process") {
+        el("status").textContent = "Ready for AI";
+        el("processPanel").hidden = false;
+        el("processContent").value = item.messageContent || "";
+      } else if (currentTab === "review") {
+
+        el("status").textContent =
+          "Awaiting Approval";
+
+        el("reviewPanel").hidden = false;
+
+        el("originalMessage").textContent =
+          item.messageContent || "";
+
+        el("category").textContent =
+          item.category || "Unclassified";
+
+        el("priority").textContent =
+          item.priority || "Unassigned";
+
+        el("draft").value =
+          item.finalResponse ||
+          item.generatedResponse ||
+          "";
+
+        renderIntelligence(item.intelligence);
+
+      } else {
+
+        el("status").textContent = "Approved";
+
+        el("approvedPanel").hidden = false;
+
+        el("finalResponse").value =
+          item.finalResponse || "";
+
+      }
+
+      updateControls();
+
+    }
+
+
+    function setLinkedInLink(value) {
+
+      const link = el("messageLink");
+
+      link.hidden = true;
+      link.removeAttribute("href");
+
+      try {
+
+        const url = new URL(value);
+
+        if (
+          url.protocol === "https:" &&
+          (
+            url.hostname === "linkedin.com" ||
+            url.hostname.endsWith(".linkedin.com")
+          )
+        ) {
+
+          link.href = url.href;
+          link.hidden = false;
+
+        }
+
+      } catch (error) {}
+
+    }
+
+
+    function renderIntelligence(raw) {
+
+      const container = el("intelligence");
+      container.innerHTML = "";
+
+      if (!raw) return;
+
+      try {
+
+        const text = String(raw);
+
+        const marker = text.lastIndexOf(
+          "AI INTELLIGENCE:"
+        );
+
+        const source = marker >= 0
+          ? text.slice(marker + 16).trim()
+          : text.trim();
+
+        const data = JSON.parse(source);
+
+        const fields = [
+          ["Intent", "intent"],
+          ["Summary", "summary"],
+          ["Relevance", "relevance"],
+          ["Recommended Action", "recommendedAction"]
+        ];
+
+        fields.forEach(function(field) {
+
+          if (!data[field[1]]) return;
+
+          const div = document.createElement("div");
+          div.className = "field";
+
+          const label =
+            document.createElement("strong");
+
+          label.textContent = field[0];
+
+          const value =
+            document.createElement("span");
+
+          value.textContent = data[field[1]];
+
+          div.appendChild(label);
+          div.appendChild(value);
+
+          container.appendChild(div);
+
+        });
+
+      } catch (error) {
+
+        const fallback =
+          document.createElement("div");
+
+        fallback.className = "message";
+        fallback.textContent = String(raw);
+
+        container.appendChild(fallback);
+
+      }
+
+    }
+
+
+    function updateControls() {
+
+      const item = selectedRecord();
+
+      el("records").disabled = busy;
+      el("refreshButton").disabled = busy;
+
+      el("incoming").disabled = busy;
+      el("processContent").disabled = busy;
+      el("aiConsent").disabled = busy;
+      el("processButton").disabled = busy || !item || !el("aiConsent").checked || !el("processContent").value.trim();
+      el("draft").disabled = busy;
+      el("openRegenButton").disabled = busy || !item || currentTab !== "review" || !el("draft").value.trim();
+      el("regenMessage").disabled = busy;
+      el("regenDraft").disabled = busy;
+      el("regenConsent").disabled = busy;
+      el("cancelRegenButton").disabled = busy;
+      el("regenButton").disabled = busy || !item || currentTab !== "review" || el("regenPanel").hidden || !el("regenConsent").checked || !el("regenMessage").value.trim() || !el("regenDraft").value.trim();
+
+      el("counter").textContent =
+        el("incoming").value.length + " characters";
+
+      el("saveButton").disabled =
+        busy || !item ||
+        !el("incoming").value.trim();
+
+      el("approveButton").disabled =
+        busy || !item ||
+        !el("draft").value.trim();
+
+      el("rejectButton").disabled =
+        busy || !item;
+
+      el("copyButton").disabled =
+        busy || !item ||
+        !el("finalResponse").value.trim();
+
+      el("sentButton").disabled =
+        busy || !item ||
+        !el("finalResponse").value.trim();
+
+      ["inbox", "process", "review", "approved"].forEach(tab => {
+
+        el("tab-" + tab).disabled = busy;
+
+      });
+
+    }
+
+
+    function startAction(message) {
+
+      busy = true;
+      updateControls();
+      showFeedback(message, false);
+
+    }
+
+
+    function saveMessage() {
+
+      const item = selectedRecord();
+      const text = el("incoming").value.trim();
+
+      if (busy || !item || !text) return;
+
+      startAction("Saving message...");
+
+      google.script.run
+        .withSuccessHandler(function() {
+
+          loadRecords("Message saved. Ready for AI.");
+
+        })
+        .withFailureHandler(handleError)
+        .saveLinkedInMessage(item.messageId, text);
+
+    }
+
+
+    function approveResponse() {
+
+      const item = selectedRecord();
+      const text = el("draft").value.trim();
+
+      if (busy || !item || !text) return;
+
+      startAction("Approving response...");
+
+      google.script.run
+        .withSuccessHandler(function() {
+
+          loadRecords("Response approved.");
+
+        })
+        .withFailureHandler(handleError)
+        .approveAIResponse(item.responseId, text);
+
+    }
+
+
+    function openRegeneration() {
+      const item = selectedRecord();
+      if (busy || currentTab !== "review" || !item) return;
+      el("regenMessage").value = item.messageContent || "";
+      el("regenDraft").value = el("draft").value;
+      el("regenConsent").checked = false;
+      el("regenFeedback").textContent = "";
+      el("regenPanel").hidden = false;
+      updateControls();
+    }
+
+    function resetRegenConsent() {
+      el("regenConsent").checked = false;
+      updateControls();
+    }
+
+    function closeRegeneration() {
+      if (busy) return;
+      el("regenPanel").hidden = true;
+      el("regenConsent").checked = false;
+      el("regenMessage").value = "";
+      el("regenDraft").value = "";
+      el("regenFeedback").textContent = "";
+      updateControls();
+    }
+
+    function regenerateResponse() {
+      const item = selectedRecord();
+      const message = el("regenMessage").value.trim();
+      const previousDraft = el("regenDraft").value.trim();
+      if (busy || currentTab !== "review" || !item || !item.responseId || el("regenPanel").hidden || !el("regenConsent").checked || !message || !previousDraft) return;
+      startAction("Generating alternative draft...");
+      el("regenFeedback").textContent = "Generating alternative draft...";
+      google.script.run.withSuccessHandler(result => {
+        el("regenConsent").checked = false;
+        loadRecords("Alternative draft generated.", result.responseId);
+      }).withFailureHandler(error => {
+        el("regenConsent").checked = false;
+        el("regenFeedback").textContent = "Regeneration failed. Refresh to verify the saved draft before retrying. " + (error.message || "");
+        handleError(error);
+      }).regenerateAIResponse(item.responseId, {confirmed: true, message, previousDraft});
+    }
+
+    function rejectResponse() {
+
+      const item = selectedRecord();
+
+      if (busy || !item) return;
+
+      if (!confirm(
+        "Reject this draft? It will not be sent."
+      )) return;
+
+      startAction("Rejecting response...");
+
+      google.script.run
+        .withSuccessHandler(function() {
+
+          loadRecords("Response rejected.");
+
+        })
+        .withFailureHandler(handleError)
+        .rejectAIResponse(item.responseId);
+
+    }
+
+
+    async function copyResponse() {
+
+      const text = el("finalResponse").value;
+
+      if (!text) return;
+
+      try {
+
+        await navigator.clipboard.writeText(text);
+
+        showFeedback(
+          "Response copied. Open LinkedIn to send.",
+          false
+        );
+
+      } catch (error) {
+
+        el("finalResponse").focus();
+        el("finalResponse").select();
+
+        showFeedback(
+          "Press Ctrl+C to copy the selected response.",
+          false
+        );
+
+      }
+
+    }
+
+
+    function confirmSent() {
+
+      const item = selectedRecord();
+
+      if (busy || !item) return;
+
+      if (!confirm(
+        "Have you already sent this response on LinkedIn?"
+      )) return;
+
+      startAction("Recording sent response...");
+
+      google.script.run
+        .withSuccessHandler(function() {
+
+          loadRecords("Message marked as responded.");
+
+        })
+        .withFailureHandler(handleError)
+        .markResponseAsSent(item.responseId);
+
+    }
+
+
+    function handleError(error) {
+
+      busy = false;
+      updateControls();
+
+      showFeedback(
+        error.message || "An error occurred.",
+        true
+      );
+
+    }
+
+
+    function showFeedback(message, isError) {
+
+      el("feedback").textContent = message;
+
+      el("feedback").style.color =
+        isError ? "#b91c1c" : "#475569";
+
+    }
+
+
+    function generateAIResponse() {
+      const item = selectedRecord();
+      const content = el("processContent").value.trim();
+      if (busy || currentTab !== "process" || !item || !content || !el("aiConsent").checked) return;
+      startAction("Generating AI intelligence and response...");
+      google.script.run.withSuccessHandler(() => {
+        busy = false;
+        el("aiConsent").checked = false;
+        switchTab("review");
+      }).withFailureHandler(error => {
+        el("aiConsent").checked = false;
+        handleError(error);
+      }).processApprovedLinkedInMessage(item.messageId, {
+        confirmed: true, message: content, headline: ""
+      });
+    }
+    loadRecords();
+  </script>
+
+</body>
+</html>
